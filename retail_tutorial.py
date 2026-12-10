@@ -36,3 +36,45 @@ def demo_pandas_fundamentals():
 
     print("\nB2B orders worth $500 or more:")
     print(large_b2b_orders)
+    # Step 2 - Guided Practice Answers
+
+# 1. Friday sales were $4,100.
+
+# 2. Order 1004: 2 x $350 = $700.
+
+# 3. Order 1004 remains because it is a B2B
+# order worth at least $500.
+
+# 4. Order 1004 still remains when the minimum
+# changes to $600.
+def load_and_inspect_data():
+    print("\n" + "=" * 70)
+    print("STEP 3: LOAD AND INSPECT RETAIL DATA")
+    print("=" * 70)
+
+    df_2009 = pd.read_csv('Retail 2009-10.csv')
+    df_2010 = pd.read_csv('Retail 2010-11.csv')
+
+    print(f"2009-10 records: {len(df_2009):,}")
+    print(f"2010-11 records: {len(df_2010):,}")
+    print(f"Columns: {df_2009.columns.tolist()}")
+    print("\nFirst three rows from 2009-10:")
+    print(df_2009.head(3))
+
+    print("\nMissing Customer IDs:")
+    print(f"2009-10: {df_2009['Customer ID'].isna().sum():,}")
+    print(f"2010-11: {df_2010['Customer ID'].isna().sum():,}")
+
+    return df_2009, df_2010
+# Step 3 - Inspection Answers
+
+# 1. 2009-2010: 525,461 rows.
+#    2010-2011: 541,910 rows.
+
+# 2. Invoice, StockCode, Description, Quantity,
+# InvoiceDate, Price, Customer ID, and Country.
+
+# 3. InvoiceDate has not been converted to datetime.
+
+# 4. Removing missing Customer IDs would remove
+# guest purchases and understate total sales.
